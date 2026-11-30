@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boss Wars</title>
+<meta name="description" content="Build the worst boss you ever had. Send them into battle. A parody game for adults.">
+<meta property="og:title" content="Boss Wars">
+<meta property="og:description" content="Build the worst boss you ever had. Send them into battle.">
+<meta property="og:image" content="icon.png">
+<!-- The app record exists: Apple ID 6841048972. -->
+<meta name="apple-itunes-app" content="app-id=6841048972">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #5F7180; color: #1B1B1F; font: 17px/1.5 ui-monospace, Menlo, Consolas, monospace; display: grid; place-items: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 460px; }
+  .paper { background: #F3F1E8; padding: 24px; box-shadow: 0 6px 10px rgba(0, 0, 0, .35); transform: rotate(-1deg); }
+  h1 { font: 800 56px/0.95 "Arial Narrow", Arial, sans-serif; margin: 0 0 12px; }
+  .stamp { display: inline-block; font: 800 20px/1 "Arial Narrow", Arial, sans-serif; text-transform: uppercase; color: #B3261A; border: 3px solid #B3261A; border-radius: 4px; padding: 5px 10px; transform: rotate(-5deg); margin-top: 6px; }
+  .note { background: #FFE66D; padding: 16px; margin-top: 18px; box-shadow: 0 5px 8px rgba(0, 0, 0, .3); transform: rotate(1deg); }
+  .code { font: 800 34px/1 "Arial Narrow", Arial, sans-serif; letter-spacing: 1px; }
+  a.button { display: block; text-align: center; text-decoration: none; font: 800 21px/1 "Arial Narrow", Arial, sans-serif; text-transform: uppercase; padding: 16px; margin-top: 18px; border-radius: 6px; background: #B3261A; color: #fff; }
+  a.button.quiet { background: #FBFBF7; color: #1B1B1F; border: 1.5px solid #1B1B1F; }
+  a.button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  footer { color: #fff; font-size: 12px; margin-top: 22px; text-align: center; }
+  footer a { color: #fff; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="paper">
+    <h1>BOSS WARS</h1>
+    <p>Build the worst boss you ever had. Send them into battle.</p>
+    <span class="stamp">Parody</span>
+  </div>
+
+  <div class="note" id="challenge" hidden>
+    <p style="margin: 0 0 6px">You have been called into a meeting. Someone wants their boss to fight yours.</p>
+    <div class="code" id="code"></div>
+    <p style="margin: 8px 0 0; font-size: 13px">Have the app? Tap the button. New here? Get the app, then enter this code under Battle.</p>
+  </div>
+
+  <a class="button" id="open" href="#" hidden>Open the battle in Boss Wars</a>
+
+  <a class="button quiet" href="https://apps.apple.com/app/id6841048972">Get Boss Wars on the App Store</a>
+
+  <footer>
+    For adults 18 and older. Boss Wars is parody. All bosses are fictional. Any resemblance to real people or companies is coincidental.<br>
+    <a href="privacy.html">Privacy</a> | <a href="support.html">Support</a>
+  </footer>
+</main>
+<script>
+  // A challenge link looks like https://your-domain/?c=BW-1A2B3C
+  const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+  if (/^BW-[0-9A-F]{6}$/.test(code)) {
+    document.getElementById('code').textContent = code;
+    document.getElementById('challenge').hidden = false;
+    const open = document.getElementById('open');
+    open.href = 'bosswars://challenge/' + code;
+    open.hidden = false;
+  }
+</script>
+</body>
+</html>
